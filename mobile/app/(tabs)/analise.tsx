@@ -170,10 +170,17 @@ export default function Analise() {
     return dataPost < hoje;
   }).length;
 
-  // Calcula as métricas das ideias
-  const criadas = ideias.length;
+  const ideiasFiltradas = ideias.filter((ideia) => {
+  const dataCriacao = new Date(ideia.createdAt);
 
-  const usadas = ideias.filter(
+  return dataCriacao >= dataInicial &&
+         dataCriacao <= dataFinal;
+  });
+
+  // Calcula as métricas das ideias
+  const criadas = ideiasFiltradas.length;
+
+  const usadas = ideiasFiltradas.filter(
     (ideia) => ideia.isPlanned === true,
   ).length;
 
