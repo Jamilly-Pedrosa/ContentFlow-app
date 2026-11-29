@@ -11,7 +11,11 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 
 import api from '../../utils/api';
-import { getToken } from '../../utils/tokenServie';
+
+import {
+  getToken,
+  deleteToken,
+} from '../../utils/tokenServie';
 
 import { useState, useCallback } from 'react';
 import { useFocusEffect, router } from 'expo-router';
@@ -24,6 +28,7 @@ import {
   NotePencilIcon,
   CheckSquareIcon,
   CaretRightIcon,
+  SignOutIcon,
 } from 'phosphor-react-native';
 
 import { useUser } from '../../contexts/userContext';
@@ -39,8 +44,22 @@ export default function TabOneScreen() {
   const [ideiasConcluidas, setIdeiasConcluidas] = useState(0);
   const [proximosPosts, setProximosPosts] = useState<any[]>([]);
 
-  const { user } = useUser();
+  const [profileOpen, setProfileOpen] = useState(false);
 
+  const { user, setUser } = useUser();
+
+  // Sair da conta
+  const handleLogout = async () => {
+    try {
+      await deleteToken();
+      setUser(undefined);
+      setProfileOpen(false);
+    } catch (error) {
+      console.error('Erro ao sair da conta:', error);
+    }
+  };
+
+  // Buscar posts ao abrir a Home
   useFocusEffect(
     useCallback(() => {
       const fetchIdeias = async () => {
@@ -61,7 +80,7 @@ export default function TabOneScreen() {
 
           const posts = response.data.posts ?? [];
 
-          // Estatísticas dos posts.
+          // Estatísticas dos posts
           const planejadas = posts.filter(
             (post: any) => post.status === 'Planejado'
           ).length;
@@ -78,11 +97,10 @@ export default function TabOneScreen() {
           setIdeiasEmAndamento(emAndamento);
           setIdeiasConcluidas(concluidas);
 
-
-          // Programa os lembretes nativos de publicação.
+          // Programa lembretes de publicação
           await schedulePostReminders(posts);
 
-          // Filtra e ordena os próximos posts da Home.
+          // Filtra e ordena os próximos posts
           const hoje = new Date();
           hoje.setHours(0, 0, 0, 0);
 
@@ -119,7 +137,6 @@ export default function TabOneScreen() {
     }, [])
   );
 
-
   return (
     <SafeAreaView className="flex-1 bg-white">
       <ScrollView
@@ -133,7 +150,7 @@ export default function TabOneScreen() {
             <Text className="text-3xl text-[#1A1A1A]">
               Olá,{' '}
               <Text className="font-bold">
-                {user?.firstName.split(' ')[0]}!
+                {user?.firstName?.split(' ')[0] ?? 'Usuário'}!
               </Text>
             </Text>
 
@@ -143,13 +160,89 @@ export default function TabOneScreen() {
           </View>
 
           <View className="flex-row items-center gap-4 ml-3">
-            <UserCircleIcon
-              size={39}
-              color="#8B7CF6"
-              weight="thin"
-            />
+
+            {/* MENU DO PERFIL */}
+            <View className="relative z-50">
+
+              <Pressable
+                onPress={() => setProfileOpen(!profileOpen)}
+                className="p-1"
+              >
+                <UserCircleIcon
+                  size={39}
+                  color="#8B7CF6"
+                  weight="thin"
+                />
+              </Pressable>
+
+              {profileOpen && (
+                <View
+                  className="absolute right-0 top-12 w-64 bg-white rounded-2xl p-4"
+                  style={{
+                    elevation: 8,
+                    shadowColor: '#000',
+                    shadowOffset: {
+                      width: 0,
+                      height: 4,
+                    },
+                    shadowOpacity: 0.12,
+                    shadowRadius: 8,
+                    zIndex: 100,
+                  }}
+                >
+
+                  {/* INFORMAÇÕES DO USUÁRIO */}
+                  <View className="flex-row items-center gap-3 mb-3">
+
+                    <View className="bg-purple-100 w-11 h-11 rounded-full items-center justify-center">
+                      <UserCircleIcon
+                        size={30}
+                        color="#7C3AED"
+                      />
+                    </View>
+
+                    <View className="flex-1">
+                      <Text
+                        className="font-bold text-gray-900"
+                        numberOfLines={1}
+                      >
+                        {user?.firstName ?? 'Usuário'}
+                      </Text>
+
+                      <Text
+                        className="text-gray-500 text-xs"
+                        numberOfLines={1}
+                      >
+                        {user?.email ?? ''}
+                      </Text>
+                    </View>
+
+                  </View>
+
+                  <View className="h-[1px] bg-gray-100 mb-2" />
+
+                  {/* SAIR DA CONTA */}
+                  <Pressable
+                    onPress={handleLogout}
+                    className="flex-row items-center gap-3 py-2"
+                  >
+                    <SignOutIcon
+                      size={21}
+                      color="#EF4444"
+                    />
+
+                    <Text className="text-red-500 font-semibold">
+                      Sair da conta
+                    </Text>
+                  </Pressable>
+
+                </View>
+              )}
+
+            </View>
 
             <NotificationDropdown />
+
           </View>
         </View>
 
@@ -166,7 +259,6 @@ export default function TabOneScreen() {
                 Seu resumo rápido
               </Text>
 
-              {/* ESTATÍSTICAS */}
               <View className="flex-row justify-between">
 
                 {/* PLANEJADOS */}
@@ -277,6 +369,7 @@ export default function TabOneScreen() {
 
         {/* PRÓXIMOS POSTS */}
         <View className="px-5 mt-8">
+
           <View className="flex-row justify-between items-center mb-4">
             <Text className="text-xl font-bold text-gray-900">
               Próximos posts
@@ -337,6 +430,7 @@ export default function TabOneScreen() {
               </Text>
             </View>
           )}
+
         </View>
 
       </ScrollView>
