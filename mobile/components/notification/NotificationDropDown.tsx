@@ -29,6 +29,7 @@ type NotificationItem = {
   title: string;
   message: string;
   createdAt: string;
+  displayDate: string;
   type: NotificationType;
   read: boolean;
 };
@@ -42,6 +43,11 @@ type ApiNotification = {
   type: string;
   read: boolean;
   createdAt: string;
+  post?: {
+    id: string;
+    title: string;
+    date: string;
+  } | null;
 };
 
 type NotificationsResponse = {
@@ -49,7 +55,10 @@ type NotificationsResponse = {
   unreadCount: number;
 };
 
+// FORMATA A DATA
 function formatDate(date: string) {
+  if (!date) return '';
+
   const notificationDate = new Date(date);
 
   if (Number.isNaN(notificationDate.getTime())) {
@@ -58,17 +67,41 @@ function formatDate(date: string) {
 
   const now = new Date();
 
-  const difference = now.getTime() - notificationDate.getTime();
+  const todayKey = [
+    now.getFullYear(),
+    String(now.getMonth() + 1).padStart(2, '0'),
+    String(now.getDate()).padStart(2, '0'),
+  ].join('-');
 
-  const minutes = Math.floor(difference / 60000);
-  const hours = Math.floor(difference / 3600000);
-  const days = Math.floor(difference / 86400000);
+  const targetKey = [
+    notificationDate.getFullYear(),
+    String(notificationDate.getMonth() + 1).padStart(2, '0'),
+    String(notificationDate.getDate()).padStart(2, '0'),
+  ].join('-');
 
-  if (minutes < 1) return 'Agora';
-  if (minutes < 60) return `Há ${minutes} minutos`;
-  if (hours < 24) return `Há ${hours} horas`;
-  if (days === 1) return 'Ontem';
-  if (days < 7) return `Há ${days} dias`;
+  const today = new Date(
+    now.getFullYear(),
+    now.getMonth(),
+    now.getDate()
+  );
+
+  const targetDay = new Date(
+    notificationDate.getFullYear(),
+    notificationDate.getMonth(),
+    notificationDate.getDate()
+  );
+
+  const dayDifference = Math.round(
+    (targetDay.getTime() - today.getTime()) / 86400000
+  );
+
+  if (targetKey === todayKey) return 'Hoje';
+  if (dayDifference === 1) return 'Amanhã';
+  if (dayDifference === -1) return 'Ontem';
+
+  if (dayDifference > 1) {
+    return `Daqui a ${dayDifference} dias`;
+  }
 
   return notificationDate.toLocaleDateString('pt-BR');
 }
@@ -150,7 +183,7 @@ function NotificationCard({
         </Text>
 
         <Text className="text-[10px] text-gray-400 mt-2">
-          {notification.createdAt}
+          {notification.displayDate}
         </Text>
       </View>
     </Pressable>
@@ -159,15 +192,10 @@ function NotificationCard({
 
 export default function NotificationDropdown() {
   const [visible, setVisible] = useState(false);
-
   const [filter, setFilter] = useState<NotificationFilter>('all');
-
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
-
   const [loading, setLoading] = useState(false);
-
   const [error, setError] = useState(false);
-
   const [updating, setUpdating] = useState(false);
 
   // BUSCAR NOTIFICAÇÕES NA API
@@ -196,14 +224,25 @@ export default function NotificationDropdown() {
 
       const formattedNotifications = (
         response.data.notifications ?? []
-      ).map((notification) => ({
-        id: notification.id,
-        title: notification.title,
-        message: notification.message,
-        createdAt: formatDate(notification.createdAt),
-        type: mapNotificationType(notification.type),
-        read: notification.read,
-      }));
+      ).map((notification) => {
+        const isPostReminder =
+          notification.type === 'POST_REMINDER';
+
+        const dateToDisplay =
+          isPostReminder && notification.post?.date
+            ? notification.post.date
+            : notification.createdAt;
+
+        return {
+          id: notification.id,
+          title: notification.title,
+          message: notification.message,
+          createdAt: notification.createdAt,
+          displayDate: formatDate(dateToDisplay),
+          type: mapNotificationType(notification.type),
+          read: notification.read,
+        };
+      });
 
       setNotifications(formattedNotifications);
 
@@ -218,25 +257,21 @@ export default function NotificationDropdown() {
     }
   }, []);
 
-  // ATUALIZA AUTOMATICAMENTE QUANDO A HOME RECEBE FOCO
   useFocusEffect(
     useCallback(() => {
-      // Busca assim que entrar na tela
       fetchNotifications(true);
 
-      // Atualiza a cada 30 segundos
       const interval = setInterval(() => {
         fetchNotifications(false);
       }, 30000);
 
-      // Limpa o intervalo quando sair da tela
       return () => {
         clearInterval(interval);
       };
     }, [fetchNotifications])
   );
 
-  // ATUALIZA TAMBÉM QUANDO ABRIR O DROPDOWN
+  // ATUALIZA QUANDO ABRIR O DROPDOWN
   useEffect(() => {
     if (visible) {
       fetchNotifications(true);
@@ -296,7 +331,6 @@ export default function NotificationDropdown() {
     }
   }
 
-  // MARCAR TODAS COMO LIDAS
   async function markAllAsRead() {
     if (unreadCount === 0 || updating) {
       return;
@@ -353,7 +387,6 @@ export default function NotificationDropdown() {
           weight="regular"
         />
 
-        {/* BOLINHA DE NOTIFICAÇÃO */}
         {unreadCount > 0 && (
           <View className="absolute top-0 right-0 w-3 h-3 rounded-full bg-[#7C3AED] border-2 border-white" />
         )}

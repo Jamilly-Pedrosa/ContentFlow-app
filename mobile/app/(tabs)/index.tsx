@@ -4,19 +4,19 @@ import {
   ScrollView,
   Text,
   View,
-  Image
+  Image,
 } from 'react-native';
 
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
+
 import api from '../../utils/api';
 import { getToken } from '../../utils/tokenServie';
-import { useState } from 'react';
 
-import { useFocusEffect } from 'expo-router';
-import { useCallback } from 'react';
+import { useState, useCallback } from 'react';
+import { useFocusEffect, router } from 'expo-router';
 
-import NotificationDropdown from "../../components/notification/NotificationDropDown";
+import NotificationDropdown from '../../components/notification/NotificationDropDown';
 
 import {
   UserCircleIcon,
@@ -30,7 +30,8 @@ import { useUser } from '../../contexts/userContext';
 
 import { PostCard } from '../../components/posts/PostCard';
 import CardStatusPost from '../../components/posts/CardStatusPost';
-import { router } from 'expo-router';
+
+import { schedulePostReminders } from '../../utils/notificationSys';
 
 export default function TabOneScreen() {
   const [ideiasPlanejadas, setIdeiasPlanejadas] = useState(0);
@@ -47,7 +48,9 @@ export default function TabOneScreen() {
           const token = await getToken();
 
           if (!token) {
-            throw new Error('Token não encontrado. Faça login novamente.');
+            throw new Error(
+              'Token não encontrado. Faça login novamente.'
+            );
           }
 
           const response = await api.get('/getAllPosts', {
@@ -56,9 +59,9 @@ export default function TabOneScreen() {
             },
           });
 
-          const posts = response.data.posts;
+          const posts = response.data.posts ?? [];
 
-          // Estatísticas dos posts
+          // Estatísticas dos posts.
           const planejadas = posts.filter(
             (post: any) => post.status === 'Planejado'
           ).length;
@@ -75,17 +78,22 @@ export default function TabOneScreen() {
           setIdeiasEmAndamento(emAndamento);
           setIdeiasConcluidas(concluidas);
 
-          // Filtra e ordena os próximos posts
-          const agora = Date.now();
+
+          // Programa os lembretes nativos de publicação.
+          await schedulePostReminders(posts);
+
+          // Filtra e ordena os próximos posts da Home.
+          const hoje = new Date();
+          hoje.setHours(0, 0, 0, 0);
 
           const proximos = posts
             .filter((post: any) => {
-              const data = new Date(post.date).getTime();
+              const data = new Date(post.date);
 
               return (
                 post.status !== 'Postado' &&
-                !isNaN(data) &&
-                data >= agora
+                !Number.isNaN(data.getTime()) &&
+                data >= hoje
               );
             })
             .sort((a: any, b: any) => {
@@ -111,6 +119,7 @@ export default function TabOneScreen() {
     }, [])
   );
 
+
   return (
     <SafeAreaView className="flex-1 bg-white">
       <ScrollView
@@ -122,7 +131,10 @@ export default function TabOneScreen() {
         <View className="flex-row items-center justify-between mt-2">
           <View className="flex-1">
             <Text className="text-3xl text-[#1A1A1A]">
-              Olá, <Text className="font-bold">{user?.firstName.split(' ')[0]}!</Text>
+              Olá,{' '}
+              <Text className="font-bold">
+                {user?.firstName.split(' ')[0]}!
+              </Text>
             </Text>
 
             <Text className="text-base mt-1">
@@ -213,8 +225,9 @@ export default function TabOneScreen() {
               {/* BOTÃO */}
               <Pressable
                 className="bg-white rounded-2xl h-12 items-center justify-center mt-6"
+                onPress={() => router.push('/(tabs)/analise')}
               >
-                <Text className="text-purple-500 text-lg" onPress={() => router.push("/(tabs)/analise")}>
+                <Text className="text-purple-500 text-lg">
                   Ver detalhes
                 </Text>
               </Pressable>
@@ -226,16 +239,14 @@ export default function TabOneScreen() {
         {/* BANCO DE IDEIAS */}
         <View className="flex-row items-center bg-white mt-6">
 
-          {/* IMAGEM */}
           <View className="w-[120px] h-[120px] items-center justify-center">
             <Image
-              source={require("@/assets/images-contentflow/idea-bank.png")}
+              source={require('@/assets/images-contentflow/idea-bank.png')}
               className="w-full h-full"
               resizeMode="contain"
             />
           </View>
 
-          {/* CONTEÚDO */}
           <View className="flex-1 ml-3">
 
             <Text className="text-xl font-bold text-[#1A1A1A]">
@@ -247,7 +258,10 @@ export default function TabOneScreen() {
               para usar quando quiser.
             </Text>
 
-            <Pressable className="flex-row items-center mt-3" onPress={() => router.push('/(tabs)/posts/ideias')}>
+            <Pressable
+              className="flex-row items-center mt-3"
+              onPress={() => router.push('/(tabs)/posts/ideias')}
+            >
               <Text className="text-blue-500">
                 Ver todas
               </Text>
@@ -275,7 +289,11 @@ export default function TabOneScreen() {
               <Text className="text-[#7C3AED] font-semibold text-sm">
                 Ver todos
               </Text>
-              <CaretRightIcon size={16} color="#7C3AED" />
+
+              <CaretRightIcon
+                size={16}
+                color="#7C3AED"
+              />
             </Pressable>
           </View>
 

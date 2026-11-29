@@ -48,10 +48,6 @@ export default function PostLayout() {
             onPress={() => {}}
             className="w-8 h-8 items-center justify-center"
           >
-            <View>
-                <MagnifyingGlassIcon color="#727272"/>
-            </View>
-
 
           </Pressable>
 
