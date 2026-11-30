@@ -139,7 +139,7 @@ A interface do ContentFlow App foi prototipada no Figma, com foco em usabilidade
 
 ### ✦ Protótipo no Figma
 
-[Visualizar o protótipo do ContentFlow](https://www.figma.com/design/Q7mCjCD4lsEHdAO4eLQ9xd/ContentFlow?node-id=707-2119)
+[Visualizar o protótipo do ContentFlow](https://www.figma.com/design/Q7mCjCD4lsEHdAO4eLQ9xd/ContentFlow?node-id=1321-5917)
 
 ### Principais telas
 
