@@ -20,9 +20,9 @@ A aplicação busca tornar o planejamento de conteúdo mais prático e organizad
 
 Quer experimentar o ContentFlow?
 
-**[⬇ Baixar ContentFlow App (APK)](LINK_DO_APK)**
+**[⬇ Baixar ContentFlow App (APK)](https://github.com/Jamilly-Pedrosa/ContentFlow-app/releases/tag/v1.0.0)**
 
-> Disponível para dispositivos Android. O link de download será disponibilizado após a publicação da versão do aplicativo.
+> Disponível para dispositivos Android.
 
 ---
 
