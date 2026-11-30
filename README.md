@@ -1,14 +1,28 @@
 <p align="center">
-  <img src="./docs/imagens/Cover.jpg" alt="Capa do projeto ContentFlow-app">
+  <img src="./docs/imagens/Cover.jpg" alt="Capa do projeto ContentFlow App">
 </p>
 
-> Planeje posts, organize ideias e acompanhe seus resultados.
+> Planeje posts, organize ideias e acompanhe seus resultados em um só lugar.
 
 ---
 
 # ✦ Sobre
 
-**ContentFlow App** é a versão mobile do [ContentFlow](https://github.com/RonyFonseca/ContentFlow-web.git), um sistema de planejamento e gestão de conteúdo para redes sociais. O aplicativo permite que social medias e criadores de conteúdo organizem suas ideias, planejem publicações e acompanhem o andamento dos seus conteúdos diretamente pelo celular.
+O **ContentFlow App** é a versão mobile do [ContentFlow Web](https://github.com/RonyFonseca/ContentFlow-web), uma plataforma de planejamento e gestão de conteúdo para redes sociais.
+
+Desenvolvido para social medias e criadores de conteúdo, o aplicativo permite organizar ideias, planejar publicações, acompanhar o fluxo de produção e visualizar métricas dos conteúdos em um só lugar.
+
+A aplicação busca tornar o planejamento de conteúdo mais prático e organizado, permitindo que os usuários gerenciem suas publicações diretamente pelo celular.
+
+---
+
+## 📲 Download do aplicativo
+
+Quer experimentar o ContentFlow?
+
+**[⬇ Baixar ContentFlow App (APK)](LINK_DO_APK)**
+
+> Disponível para dispositivos Android. O link de download será disponibilizado após a publicação da versão do aplicativo.
 
 ---
 
@@ -16,48 +30,62 @@
 
 ### 🔐 Autenticação
 
-* Cadastro de usuários
-* Login
-* Validação de campos
-
----
+- Cadastro de usuários
+- Login e logout
+- Validação de campos
 
 ### 💡 Banco de Ideias
 
-Área destinada à organização de ideias de conteúdo.
-
-* Criar novas ideias
-* Visualizar ideias cadastradas
-* Organizar ideias para utilização futura
-
----
+- Criar, visualizar, editar e excluir ideias
+- Filtrar ideias por status:
+  - Todas
+  - Usadas
+- Transformar uma ideia em post planejado
 
 ### 📝 Gestão de Posts
 
-Permite criar e acompanhar conteúdos que serão publicados.
+- Criar, visualizar, editar e excluir posts
+- Adicionar título, tipo de conteúdo, categoria, legenda e data
+- Adicionar imagem aos posts
+- Alterar o status de produção:
+  - Planejado
+  - Em andamento
+  - Postado
+- Filtrar posts por status:
+  - Todos
+  - Planejado
+  - Em andamento
+  - Postado
 
-* Criar post
-* Editar post
-* Visualizar informações do post
-* Adicionar informações como:
+### 📅 Calendário
 
-  * Título
-  * Tipo de conteúdo
-  * Categoria
-  * Legenda
-  * Data
-  * Status
+- Visualizar os posts organizados por data
+- Acompanhar o planejamento das publicações
+
+### 📊 Análise de Conteúdo
+
+- Visualizar métricas dos conteúdos cadastrados
+- Consultar informações por período
+- Filtrar os dados apresentados
+
+### 🔔 Notificações
+
+- Consultar notificações
+- Receber lembretes relacionados às datas planejadas dos posts
+- Marcar notificações individualmente como lidas
+- Marcar todas as notificações como lidas
 
 ---
 
-### 🔄 Planejamento de Conteúdo
+## 🔄 Fluxo de Planejamento
 
-Organização do fluxo de produção dos conteúdos:
+O ContentFlow organiza a produção de conteúdo em três etapas:
 
 ```text
 CONTEÚDO
    │
    ├── Banco de Ideias
+   │      └── Transformar ideia em post
    │
    └── Planejamento
           │
@@ -68,90 +96,131 @@ CONTEÚDO
 
 ---
 
-### 📊 Acompanhamento
+## ✦ Tecnologias utilizadas
 
-* Visualização dos posts
-* Acompanhamento do status de produção
-* Organização dos conteúdos planejados
+### 📱 Desenvolvimento Mobile
 
----
+- **React Native** — desenvolvimento da interface mobile.
+- **React 19** — construção da interface e gerenciamento de estados.
+- **Expo SDK 57** — ferramentas e recursos para desenvolvimento mobile.
+- **Expo Router** — gerenciamento da navegação por rotas baseadas em arquivos.
+- **TypeScript** — tipagem estática e maior segurança no desenvolvimento.
+- **React Native Web** — suporte à execução da aplicação em ambiente web.
 
-## ✦ Tecnologias Utilizadas
+### 🎨 Interface e Design
 
-### Mobile
+- **NativeWind 4** — estilização dos componentes utilizando classes utilitárias.
+- **Tailwind CSS 3** — configuração de estilos, cores e tipografia.
+- **Poppins** — tipografia utilizada na aplicação.
+- **Phosphor React Native** — biblioteca de ícones.
+- **Expo Linear Gradient** — aplicação de gradientes na interface.
+- **Figma** — prototipação das telas e definição da identidade visual.
 
-* React Native
-* Expo
-* Expo Router
-* TypeScript
-* NativeWind
-* Tailwind CSS
+### 🔌 Comunicação e Recursos do Dispositivo
 
-### UI e Design
+- **Axios** — comunicação HTTP com a API do ContentFlow.
+- **Expo SecureStore** — armazenamento seguro do token de autenticação.
+- **AsyncStorage** — armazenamento local de dados.
+- **Expo Notifications** — gerenciamento de notificações locais.
+- **Expo Document Picker** — seleção de arquivos no dispositivo.
+- **React Native Keyboard Aware Scroll View** — adaptação de formulários à abertura do teclado.
 
-* Figma
-* Componentes reutilizáveis
-* Design System
+### 🛠️ Ferramentas de Desenvolvimento
+
+- **Visual Studio Code** — ambiente de desenvolvimento.
+- **Git e GitHub** — versionamento e colaboração.
+- **EAS Build** — geração de builds para distribuição do aplicativo.
 
 ---
 
 ## 🎨 Design e Experiência
 
-O design da aplicação foi prototipado no Figma, com foco em usabilidade, organização visual e fluxo intuitivo.
+A interface do ContentFlow App foi prototipada no Figma, com foco em usabilidade, organização visual, consistência e acessibilidade.
 
-### ✦ Protótipo do app: [Figma Design](https://www.figma.com/design/Q7mCjCD4lsEHdAO4eLQ9xd/ContentFlow?node-id=707-2119) 
+### ✦ Protótipo no Figma
 
-A interface foi projetada no Figma considerando:
-
-* Hierarquia visual
-* Componentização
-* Acessibilidade
-* Consistência de cores e tipografia
-* Fluxos simples e intuitivos
-
-### Principais componentes
-
-* Buttons
-* Inputs
-* Containers
-* Cards
-* Navegação
-* Elementos de formulário
+[Visualizar o protótipo do ContentFlow](https://www.figma.com/design/Q7mCjCD4lsEHdAO4eLQ9xd/ContentFlow?node-id=707-2119)
 
 ### Principais telas
 
-* Login
-* Cadastro
-* Banco de Ideias
-* Criação de post
-* Meus Posts
-* Planejamento
-* Análise
-* Perfil
+- Autenticação (Login e Cadastro)
+- Dashboard
+- Banco de Ideias
+- Criação e edição de posts
+- Meus Posts
+- Calendário
+- Análise de Conteúdo
+- Notificações
+- Perfil
+
+### Diretrizes de design
+
+- Hierarquia visual e organização das informações
+- Consistência de cores e tipografia
+- Componentização e reutilização de elementos
+- Fluxos de navegação intuitivos
+- Atenção à acessibilidade e à experiência do usuário
 
 ---
 
 ## 🧩 Arquitetura
 
-A aplicação utiliza uma arquitetura baseada em componentes e rotas do **Expo Router**.
+O ContentFlow App utiliza uma arquitetura baseada em componentes reutilizáveis e rotas organizadas pelo **Expo Router**.
+
+A aplicação é desenvolvida em React Native com TypeScript, separando as responsabilidades da interface, navegação e comunicação com a API.
+
+A comunicação com o backend é realizada por meio de requisições HTTP utilizando **Axios**, permitindo o acesso aos dados e às funcionalidades disponibilizadas pela API do ContentFlow.
+
+O armazenamento do token de autenticação é realizado localmente com **Expo SecureStore**, enquanto o AsyncStorage é utilizado para armazenar dados auxiliares no dispositivo.
 
 ---
 
 ## ➜ Como executar o projeto
 
-👉 É necessário ter o Node.js e o Expo configurados no ambiente de desenvolvimento.
+### Pré-requisitos
 
-1. Clone o repositório:
+- [Node.js](https://nodejs.org/)
+- npm
+- [Expo Go](https://expo.dev/go) ou emulador Android compatível
+
+### 1. Clone o repositório
 
 ```bash
 git clone https://github.com/Jamilly-Pedrosa/ContentFlow-app.git
 ```
 
-2. Acesse a pasta do projeto
-   
-4. Instale as dependências: ```npm install```
+### 2. Acesse a pasta do projeto
 
-5. Inicie o projeto: ```npx expo start```
+```bash
+cd ContentFlow-app
+```
 
-₊⊹ Depois, é possível executar a aplicação utilizando um dispositivo físico com o Expo Go ou um emulador compatível.
+### 3. Instale as dependências
 
+```bash
+npm install
+```
+
+### 4. Configure as variáveis de ambiente
+
+Crie um arquivo `.env` na raiz do projeto:
+
+```env
+EXPO_PUBLIC_API_URL=https://contentflow-api-iu7o.onrender.com
+```
+
+> Utilize o endereço público da API hospedada para permitir a comunicação entre o aplicativo e o backend.
+
+### 5. Inicie o aplicativo
+
+```bash
+npx expo start
+```
+
+Após iniciar o Expo, utilize o QR Code para abrir o aplicativo no Expo Go ou execute-o em um emulador Android compatível.
+
+---
+
+## ✦ Desenvolvedores
+
+[Jamilly Pedrosa](https://github.com/Jamilly-Pedrosa) & [Rony Fonseca](https://github.com/RonyFonseca)
