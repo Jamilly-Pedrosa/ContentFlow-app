@@ -1,0 +1,72 @@
+﻿@startuml
+left to right direction
+
+skinparam packageStyle rectangle
+skinparam usecase {
+    BackgroundColor #E8E5FF
+    BorderColor #5B50D6
+    ArrowColor #333333
+}
+
+actor "Usuário" as usuario
+
+rectangle "ContentFlow Mobile" {
+    package "Conta" {
+        usecase "UC01 - Criar conta" as UC01
+        usecase "UC02 - Fazer login" as UC02
+        usecase "UC03 - Sair da conta" as UC03
+    }
+
+    package "Banco de Ideias" {
+        usecase "UC04 - Criar ideia" as UC04
+        usecase "UC05 - Visualizar ideias" as UC05
+        usecase "UC06 - Editar ideia" as UC06
+        usecase "UC07 - Excluir ideia" as UC07
+        usecase "UC08 - Transformar ideia em post" as UC08
+    }
+
+    package "Posts / Planejamento" {
+        usecase "UC09 - Criar post" as UC09
+        usecase "UC10 - Visualizar posts" as UC10
+        usecase "UC11 - Editar post" as UC11
+        usecase "UC12 - Excluir post" as UC12
+        usecase "UC13 - Alterar status do post" as UC13
+    }
+
+    package "Calendário" {
+        usecase "UC14 - Visualizar calendário de posts" as UC14
+    }
+
+    package "Análise" {
+        usecase "UC15 - Consultar análise de conteúdo" as UC15
+    }
+
+    package "Notificações" {
+        usecase "UC16 - Consultar notificações" as UC16
+        usecase "UC17 - Marcar notificação como lida" as UC17
+        usecase "UC18 - Marcar todas as notificações como lidas" as UC18
+    }
+}
+
+usuario --> UC01
+usuario --> UC02
+usuario --> UC03
+usuario --> UC04
+usuario --> UC05
+usuario --> UC06
+usuario --> UC07
+usuario --> UC08
+usuario --> UC09
+usuario --> UC10
+usuario --> UC11
+usuario --> UC12
+usuario --> UC13
+usuario --> UC14
+usuario --> UC15
+usuario --> UC16
+usuario --> UC17
+usuario --> UC18
+
+UC08 ..> UC09 : <<include>>
+
+@enduml
