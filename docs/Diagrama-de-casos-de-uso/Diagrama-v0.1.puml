@@ -1,0 +1,49 @@
+@startuml
+left to right direction
+
+skinparam packageStyle rectangle
+skinparam usecase {
+    BackgroundColor #E8E5FF
+    BorderColor #5B50D6
+    ArrowColor #333333
+}
+
+actor "Usuário" as usuario
+
+rectangle "ContentFlow Mobile" {
+
+    package "Conta" {
+        usecase "UC01 - Criar conta" as UC01
+        usecase "UC02 - Fazer login" as UC02
+    }
+
+    package "Banco de Ideias" {
+        usecase "UC03 - Criar ideia" as UC03
+        usecase "UC04 - Visualizar ideias" as UC04
+    }
+
+    package "Posts" {
+        usecase "UC05 - Criar post" as UC05
+        usecase "UC06 - Visualizar post" as UC06
+        usecase "UC07 - Editar post" as UC07
+        usecase "UC08 - Excluir post" as UC08
+    }
+}
+
+' Interações do usuário
+usuario --> UC01
+usuario --> UC02
+
+usuario --> UC03
+usuario --> UC04
+
+usuario --> UC05
+usuario --> UC06
+
+usuario --> UC07
+usuario --> UC08
+
+' Relação entre funcionalidades
+UC03 ..> UC05 : <<include>>\n(a partir de uma ideia)
+
+@enduml
